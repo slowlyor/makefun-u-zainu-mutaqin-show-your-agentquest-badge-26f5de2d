@@ -330,11 +330,12 @@ def encode_png():
 def main():
     draw()
     data = encode_png()
-    here = os.path.dirname(os.path.abspath(__file__))
-    for path in ("/output/entry.png", os.path.join(here, "entry.png")):
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "wb") as f:
-            f.write(data)
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.png")
+    with open(path, "wb") as f:
+        f.write(data)
+    os.chmod(path, 0o644)
     print("wrote %d bytes sha256=%s" % (len(data),
           hashlib.sha256(data).hexdigest()))
 
